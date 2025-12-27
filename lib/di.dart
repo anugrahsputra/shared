@@ -5,15 +5,20 @@ import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http_cache_hive_store/http_cache_hive_store.dart';
 import 'package:http_certificate_pinning/http_certificate_pinning.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sentry_dio/sentry_dio.dart';
 import 'package:shared/shared.dart';
+import 'package:shared/domain/network_info.dart';
+import 'package:shared/data/network_info_impl.dart';
 
 final GetIt di = GetIt.instance;
 
 Future<void> sharedModule() async {
   final dir = await getTemporaryDirectory();
   di
+    ..registerLazySingleton(() => InternetConnectionChecker.createInstance())
+    ..registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(di()))
     ..registerFactory<Dio>(
       () => Dio(
         BaseOptions(

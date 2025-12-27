@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:mockito/mockito.dart';
 import 'package:shared/shared.dart';
 
@@ -65,22 +64,22 @@ void main() {
 
   group('NetworkRequestRetrier', () {
     late MockDio mockDio;
-    late MockInternetConnectionChecker mockInternetConnectionChecker;
+    late MockNetworkInfo mockNetworkInfo;
     late NetworkRequestRetrier requestRetrier;
 
     setUp(() {
       mockDio = MockDio();
-      mockInternetConnectionChecker = MockInternetConnectionChecker();
+      mockNetworkInfo = MockNetworkInfo();
       requestRetrier = NetworkRequestRetrier(
         dio: mockDio,
-        internetConnectionChecker: mockInternetConnectionChecker,
+        networkInfo: mockNetworkInfo,
       );
     });
 
     test('retryRequest should complete when connection is restored', () async {
       final requestOptions = RequestOptions(path: 'test_path');
-      when(mockInternetConnectionChecker.onStatusChange).thenAnswer(
-        (_) => Stream.fromIterable([InternetConnectionStatus.connected]),
+      when(mockNetworkInfo.onStatusChange).thenAnswer(
+        (_) => Stream.fromIterable([true]),
       );
       when(
         mockDio.request(

@@ -3,12 +3,12 @@
 // Do not manually edit this file.
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'dart:async' as _i6;
+import 'dart:async' as _i5;
 
 import 'package:dio/dio.dart' as _i2;
 import 'package:dio/src/dio_mixin.dart' as _i7;
 import 'package:internet_connection_checker/internet_connection_checker.dart'
-    as _i5;
+    as _i6;
 import 'package:logging/logging.dart' as _i3;
 import 'package:mockito/mockito.dart' as _i1;
 import 'package:mockito/src/dummies.dart' as _i8;
@@ -56,13 +56,12 @@ class _FakeNetworkRequestRetrier_4 extends _i1.SmartFake
     : super(parent, parentInvocation);
 }
 
-class _FakeInternetConnectionChecker_5 extends _i1.SmartFake
-    implements _i5.InternetConnectionChecker {
-  _FakeInternetConnectionChecker_5(Object parent, Invocation parentInvocation)
+class _FakeNetworkInfo_5 extends _i1.SmartFake implements _i4.NetworkInfo {
+  _FakeNetworkInfo_5(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
 
-class _FakeFuture_6<T1> extends _i1.SmartFake implements _i6.Future<T1> {
+class _FakeFuture_6<T1> extends _i1.SmartFake implements _i5.Future<T1> {
   _FakeFuture_6(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
@@ -94,7 +93,7 @@ class _FakeDuration_11 extends _i1.SmartFake implements Duration {
 }
 
 class _FakeAddressCheckResult_12 extends _i1.SmartFake
-    implements _i5.AddressCheckResult {
+    implements _i6.AddressCheckResult {
   _FakeAddressCheckResult_12(Object parent, Invocation parentInvocation)
     : super(parent, parentInvocation);
 }
@@ -110,7 +109,7 @@ class _FakeInterceptorState_13<T> extends _i1.SmartFake
 /// See the documentation for Mockito's code generation for more information.
 class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
   @override
-  _i6.Future<_i2.Response<T>> get<T>(
+  _i5.Future<_i2.Response<T>> get<T>(
     String? url, {
     Map<String, dynamic>? queryParameters,
     _i2.Options? options,
@@ -128,7 +127,7 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -143,7 +142,7 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -159,10 +158,10 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> post<T>(
+  _i5.Future<_i2.Response<T>> post<T>(
     String? url, {
     Map<String, dynamic>? queryParameters,
     dynamic data,
@@ -184,7 +183,7 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
                 #onSendProgress: onSendProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -201,7 +200,7 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -219,10 +218,10 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> put<T>(
+  _i5.Future<_i2.Response<T>> put<T>(
     String? url, {
     Map<String, dynamic>? queryParameters,
     _i2.Options? options,
@@ -238,7 +237,7 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
                 #data: data,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -252,7 +251,7 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -267,10 +266,10 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> delete<T>(
+  _i5.Future<_i2.Response<T>> delete<T>(
     String? url, {
     Map<String, dynamic>? queryParameters,
     _i2.Options? options,
@@ -286,7 +285,7 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
                 #cancelToken: cancelToken,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -300,7 +299,7 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -315,7 +314,7 @@ class MockNetworkClient extends _i1.Mock implements _i4.NetworkClient {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 }
 
 /// A class which mocks [NetworkInterceptor].
@@ -408,16 +407,16 @@ class MockNetworkInterceptor extends _i1.Mock
   );
 
   @override
-  _i6.Future<void> onError(
+  _i5.Future<void> onError(
     _i2.DioException? err,
     _i2.ErrorInterceptorHandler? handler,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#onError, [err, handler]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
   bool isBadRequest(_i2.DioException? err) =>
@@ -492,40 +491,40 @@ class MockNetworkRequestRetrier extends _i1.Mock
           as _i2.Dio);
 
   @override
-  _i5.InternetConnectionChecker get internetConnectionChecker =>
+  _i4.NetworkInfo get networkInfo =>
       (super.noSuchMethod(
-            Invocation.getter(#internetConnectionChecker),
-            returnValue: _FakeInternetConnectionChecker_5(
+            Invocation.getter(#networkInfo),
+            returnValue: _FakeNetworkInfo_5(
               this,
-              Invocation.getter(#internetConnectionChecker),
+              Invocation.getter(#networkInfo),
             ),
-            returnValueForMissingStub: _FakeInternetConnectionChecker_5(
+            returnValueForMissingStub: _FakeNetworkInfo_5(
               this,
-              Invocation.getter(#internetConnectionChecker),
+              Invocation.getter(#networkInfo),
             ),
           )
-          as _i5.InternetConnectionChecker);
+          as _i4.NetworkInfo);
 
   @override
-  _i6.Future<_i2.Response<T>> retryRequest<T>(
+  _i5.Future<_i2.Response<T>> retryRequest<T>(
     _i2.RequestOptions? requestOptions,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#retryRequest, [requestOptions]),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(#retryRequest, [requestOptions]),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(#retryRequest, [requestOptions]),
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 }
 
 /// A class which mocks [IsolateParser].
@@ -553,7 +552,7 @@ class MockIsolateParser<T> extends _i1.Mock implements _i4.IsolateParser<T> {
           as _i4.ResponseConverter<T>);
 
   @override
-  _i6.Future<T> parseInBackground() =>
+  _i5.Future<T> parseInBackground() =>
       (super.noSuchMethod(
             Invocation.method(#parseInBackground, []),
             returnValue:
@@ -562,7 +561,7 @@ class MockIsolateParser<T> extends _i1.Mock implements _i4.IsolateParser<T> {
                     this,
                     Invocation.method(#parseInBackground, []),
                   ),
-                  (T v) => _i6.Future<T>.value(v),
+                  (T v) => _i5.Future<T>.value(v),
                 ) ??
                 _FakeFuture_6<T>(
                   this,
@@ -574,14 +573,14 @@ class MockIsolateParser<T> extends _i1.Mock implements _i4.IsolateParser<T> {
                     this,
                     Invocation.method(#parseInBackground, []),
                   ),
-                  (T v) => _i6.Future<T>.value(v),
+                  (T v) => _i5.Future<T>.value(v),
                 ) ??
                 _FakeFuture_6<T>(
                   this,
                   Invocation.method(#parseInBackground, []),
                 ),
           )
-          as _i6.Future<T>);
+          as _i5.Future<T>);
 }
 
 /// A class which mocks [Dio].
@@ -670,7 +669,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
   );
 
   @override
-  _i6.Future<_i2.Response<T>> head<T>(
+  _i5.Future<_i2.Response<T>> head<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -688,7 +687,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #cancelToken: cancelToken,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -703,7 +702,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -719,10 +718,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> headUri<T>(
+  _i5.Future<_i2.Response<T>> headUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -734,7 +733,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               [uri],
               {#data: data, #options: options, #cancelToken: cancelToken},
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -744,7 +743,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -755,10 +754,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> get<T>(
+  _i5.Future<_i2.Response<T>> get<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -778,7 +777,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -794,7 +793,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -811,10 +810,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> getUri<T>(
+  _i5.Future<_i2.Response<T>> getUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -832,7 +831,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -847,7 +846,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -863,10 +862,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> post<T>(
+  _i5.Future<_i2.Response<T>> post<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -888,7 +887,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -905,7 +904,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -923,10 +922,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> postUri<T>(
+  _i5.Future<_i2.Response<T>> postUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -946,7 +945,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -962,7 +961,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -979,10 +978,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> put<T>(
+  _i5.Future<_i2.Response<T>> put<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -1004,7 +1003,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1021,7 +1020,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1039,10 +1038,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> putUri<T>(
+  _i5.Future<_i2.Response<T>> putUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -1062,7 +1061,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1078,7 +1077,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1095,10 +1094,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> patch<T>(
+  _i5.Future<_i2.Response<T>> patch<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -1120,7 +1119,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1137,7 +1136,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1155,10 +1154,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> patchUri<T>(
+  _i5.Future<_i2.Response<T>> patchUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -1178,7 +1177,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1194,7 +1193,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1211,10 +1210,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> delete<T>(
+  _i5.Future<_i2.Response<T>> delete<T>(
     String? path, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -1232,7 +1231,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #cancelToken: cancelToken,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1247,7 +1246,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1263,10 +1262,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> deleteUri<T>(
+  _i5.Future<_i2.Response<T>> deleteUri<T>(
     Uri? uri, {
     Object? data,
     _i2.Options? options,
@@ -1278,7 +1277,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               [uri],
               {#data: data, #options: options, #cancelToken: cancelToken},
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1288,7 +1287,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1299,10 +1298,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<dynamic>> download(
+  _i5.Future<_i2.Response<dynamic>> download(
     String? urlPath,
     dynamic savePath, {
     _i2.ProgressCallback? onReceiveProgress,
@@ -1329,7 +1328,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #options: options,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<dynamic>>.value(
+            returnValue: _i5.Future<_i2.Response<dynamic>>.value(
               _FakeResponse_0<dynamic>(
                 this,
                 Invocation.method(
@@ -1348,7 +1347,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<dynamic>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<dynamic>>.value(
               _FakeResponse_0<dynamic>(
                 this,
                 Invocation.method(
@@ -1368,10 +1367,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<dynamic>>);
+          as _i5.Future<_i2.Response<dynamic>>);
 
   @override
-  _i6.Future<_i2.Response<dynamic>> downloadUri(
+  _i5.Future<_i2.Response<dynamic>> downloadUri(
     Uri? uri,
     dynamic savePath, {
     _i2.ProgressCallback? onReceiveProgress,
@@ -1396,7 +1395,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #options: options,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<dynamic>>.value(
+            returnValue: _i5.Future<_i2.Response<dynamic>>.value(
               _FakeResponse_0<dynamic>(
                 this,
                 Invocation.method(
@@ -1414,7 +1413,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<dynamic>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<dynamic>>.value(
               _FakeResponse_0<dynamic>(
                 this,
                 Invocation.method(
@@ -1433,10 +1432,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<dynamic>>);
+          as _i5.Future<_i2.Response<dynamic>>);
 
   @override
-  _i6.Future<_i2.Response<T>> request<T>(
+  _i5.Future<_i2.Response<T>> request<T>(
     String? url, {
     Object? data,
     Map<String, dynamic>? queryParameters,
@@ -1458,7 +1457,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1475,7 +1474,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1493,10 +1492,10 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> requestUri<T>(
+  _i5.Future<_i2.Response<T>> requestUri<T>(
     Uri? uri, {
     Object? data,
     _i2.CancelToken? cancelToken,
@@ -1516,7 +1515,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 #onReceiveProgress: onReceiveProgress,
               },
             ),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1532,7 +1531,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
                 ),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(
@@ -1549,26 +1548,26 @@ class MockDio extends _i1.Mock implements _i2.Dio {
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
-  _i6.Future<_i2.Response<T>> fetch<T>(_i2.RequestOptions? requestOptions) =>
+  _i5.Future<_i2.Response<T>> fetch<T>(_i2.RequestOptions? requestOptions) =>
       (super.noSuchMethod(
             Invocation.method(#fetch, [requestOptions]),
-            returnValue: _i6.Future<_i2.Response<T>>.value(
+            returnValue: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(#fetch, [requestOptions]),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i2.Response<T>>.value(
+            returnValueForMissingStub: _i5.Future<_i2.Response<T>>.value(
               _FakeResponse_0<T>(
                 this,
                 Invocation.method(#fetch, [requestOptions]),
               ),
             ),
           )
-          as _i6.Future<_i2.Response<T>>);
+          as _i5.Future<_i2.Response<T>>);
 
   @override
   _i2.Dio clone({
@@ -1610,7 +1609,7 @@ class MockDio extends _i1.Mock implements _i2.Dio {
 ///
 /// See the documentation for Mockito's code generation for more information.
 class MockInternetConnectionChecker extends _i1.Mock
-    implements _i5.InternetConnectionChecker {
+    implements _i6.InternetConnectionChecker {
   @override
   bool get requireAllAddressesToRespond =>
       (super.noSuchMethod(
@@ -1675,23 +1674,23 @@ class MockInternetConnectionChecker extends _i1.Mock
           as Duration);
 
   @override
-  List<_i5.AddressCheckOption> get addresses =>
+  List<_i6.AddressCheckOption> get addresses =>
       (super.noSuchMethod(
             Invocation.getter(#addresses),
-            returnValue: <_i5.AddressCheckOption>[],
-            returnValueForMissingStub: <_i5.AddressCheckOption>[],
+            returnValue: <_i6.AddressCheckOption>[],
+            returnValueForMissingStub: <_i6.AddressCheckOption>[],
           )
-          as List<_i5.AddressCheckOption>);
+          as List<_i6.AddressCheckOption>);
 
   @override
-  _i6.Stream<_i5.InternetConnectionStatus> get onStatusChange =>
+  _i5.Stream<_i6.InternetConnectionStatus> get onStatusChange =>
       (super.noSuchMethod(
             Invocation.getter(#onStatusChange),
-            returnValue: _i6.Stream<_i5.InternetConnectionStatus>.empty(),
+            returnValue: _i5.Stream<_i6.InternetConnectionStatus>.empty(),
             returnValueForMissingStub:
-                _i6.Stream<_i5.InternetConnectionStatus>.empty(),
+                _i5.Stream<_i6.InternetConnectionStatus>.empty(),
           )
-          as _i6.Stream<_i5.InternetConnectionStatus>);
+          as _i5.Stream<_i6.InternetConnectionStatus>);
 
   @override
   bool get hasListeners =>
@@ -1703,27 +1702,27 @@ class MockInternetConnectionChecker extends _i1.Mock
           as bool);
 
   @override
-  _i6.Future<bool> get hasConnection =>
+  _i5.Future<bool> get hasConnection =>
       (super.noSuchMethod(
             Invocation.getter(#hasConnection),
-            returnValue: _i6.Future<bool>.value(false),
-            returnValueForMissingStub: _i6.Future<bool>.value(false),
+            returnValue: _i5.Future<bool>.value(false),
+            returnValueForMissingStub: _i5.Future<bool>.value(false),
           )
-          as _i6.Future<bool>);
+          as _i5.Future<bool>);
 
   @override
-  _i6.Future<_i5.InternetConnectionStatus> get connectionStatus =>
+  _i5.Future<_i6.InternetConnectionStatus> get connectionStatus =>
       (super.noSuchMethod(
             Invocation.getter(#connectionStatus),
-            returnValue: _i6.Future<_i5.InternetConnectionStatus>.value(
-              _i5.InternetConnectionStatus.connected,
+            returnValue: _i5.Future<_i6.InternetConnectionStatus>.value(
+              _i6.InternetConnectionStatus.connected,
             ),
             returnValueForMissingStub:
-                _i6.Future<_i5.InternetConnectionStatus>.value(
-                  _i5.InternetConnectionStatus.connected,
+                _i5.Future<_i6.InternetConnectionStatus>.value(
+                  _i6.InternetConnectionStatus.connected,
                 ),
           )
-          as _i6.Future<_i5.InternetConnectionStatus>);
+          as _i5.Future<_i6.InternetConnectionStatus>);
 
   @override
   set requireAllAddressesToRespond(bool? value) => super.noSuchMethod(
@@ -1756,13 +1755,13 @@ class MockInternetConnectionChecker extends _i1.Mock
   );
 
   @override
-  set addresses(List<_i5.AddressCheckOption>? value) => super.noSuchMethod(
+  set addresses(List<_i6.AddressCheckOption>? value) => super.noSuchMethod(
     Invocation.setter(#addresses, value),
     returnValueForMissingStub: null,
   );
 
   @override
-  set setLastStatus(_i5.InternetConnectionStatus? status) => super.noSuchMethod(
+  set setLastStatus(_i6.InternetConnectionStatus? status) => super.noSuchMethod(
     Invocation.setter(#setLastStatus, status),
     returnValueForMissingStub: null,
   );
@@ -1774,49 +1773,49 @@ class MockInternetConnectionChecker extends _i1.Mock
   );
 
   @override
-  Iterable<_i6.Future<_i5.AddressCheckResult>> createAddressCheckFutures(
-    List<_i5.AddressCheckOption>? addresses,
+  Iterable<_i5.Future<_i6.AddressCheckResult>> createAddressCheckFutures(
+    List<_i6.AddressCheckOption>? addresses,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#createAddressCheckFutures, [addresses]),
-            returnValue: <_i6.Future<_i5.AddressCheckResult>>[],
-            returnValueForMissingStub: <_i6.Future<_i5.AddressCheckResult>>[],
+            returnValue: <_i5.Future<_i6.AddressCheckResult>>[],
+            returnValueForMissingStub: <_i5.Future<_i6.AddressCheckResult>>[],
           )
-          as Iterable<_i6.Future<_i5.AddressCheckResult>>);
+          as Iterable<_i5.Future<_i6.AddressCheckResult>>);
 
   @override
-  _i6.Future<bool> checkConnectivity() =>
+  _i5.Future<bool> checkConnectivity() =>
       (super.noSuchMethod(
             Invocation.method(#checkConnectivity, []),
-            returnValue: _i6.Future<bool>.value(false),
-            returnValueForMissingStub: _i6.Future<bool>.value(false),
+            returnValue: _i5.Future<bool>.value(false),
+            returnValueForMissingStub: _i5.Future<bool>.value(false),
           )
-          as _i6.Future<bool>);
+          as _i5.Future<bool>);
 
   @override
-  _i6.Future<_i5.AddressCheckResult> isHostReachable(
-    _i5.AddressCheckOption? option,
+  _i5.Future<_i6.AddressCheckResult> isHostReachable(
+    _i6.AddressCheckOption? option,
   ) =>
       (super.noSuchMethod(
             Invocation.method(#isHostReachable, [option]),
-            returnValue: _i6.Future<_i5.AddressCheckResult>.value(
+            returnValue: _i5.Future<_i6.AddressCheckResult>.value(
               _FakeAddressCheckResult_12(
                 this,
                 Invocation.method(#isHostReachable, [option]),
               ),
             ),
-            returnValueForMissingStub: _i6.Future<_i5.AddressCheckResult>.value(
+            returnValueForMissingStub: _i5.Future<_i6.AddressCheckResult>.value(
               _FakeAddressCheckResult_12(
                 this,
                 Invocation.method(#isHostReachable, [option]),
               ),
             ),
           )
-          as _i6.Future<_i5.AddressCheckResult>);
+          as _i5.Future<_i6.AddressCheckResult>);
 
   @override
-  _i6.Future<void> maybeEmitStatusUpdate({
-    _i6.Timer? timer,
+  _i5.Future<void> maybeEmitStatusUpdate({
+    _i5.Timer? timer,
     Function? cancelCallback,
   }) =>
       (super.noSuchMethod(
@@ -1824,13 +1823,13 @@ class MockInternetConnectionChecker extends _i1.Mock
               #timer: timer,
               #cancelCallback: cancelCallback,
             }),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  void emitStatus(_i5.InternetConnectionStatus? newStatus) =>
+  void emitStatus(_i6.InternetConnectionStatus? newStatus) =>
       super.noSuchMethod(
         Invocation.method(#emitStatus, [newStatus]),
         returnValueForMissingStub: null,
@@ -1852,8 +1851,8 @@ class MockInternetConnectionChecker extends _i1.Mock
   void configure({
     Duration? timeout,
     Duration? interval,
-    List<_i5.AddressCheckOption>? addresses,
-    _i5.SlowConnectionConfig? slowConnectionConfig,
+    List<_i6.AddressCheckOption>? addresses,
+    _i6.SlowConnectionConfig? slowConnectionConfig,
   }) => super.noSuchMethod(
     Invocation.method(#configure, [], {
       #timeout: timeout,
@@ -1877,24 +1876,24 @@ class MockInternetConnectionChecker extends _i1.Mock
 class MockRequestInterceptorHandler extends _i1.Mock
     implements _i2.RequestInterceptorHandler {
   @override
-  _i6.Future<_i7.InterceptorState<dynamic>> get future =>
+  _i5.Future<_i7.InterceptorState<dynamic>> get future =>
       (super.noSuchMethod(
             Invocation.getter(#future),
-            returnValue: _i6.Future<_i7.InterceptorState<dynamic>>.value(
+            returnValue: _i5.Future<_i7.InterceptorState<dynamic>>.value(
               _FakeInterceptorState_13<dynamic>(
                 this,
                 Invocation.getter(#future),
               ),
             ),
             returnValueForMissingStub:
-                _i6.Future<_i7.InterceptorState<dynamic>>.value(
+                _i5.Future<_i7.InterceptorState<dynamic>>.value(
                   _FakeInterceptorState_13<dynamic>(
                     this,
                     Invocation.getter(#future),
                   ),
                 ),
           )
-          as _i6.Future<_i7.InterceptorState<dynamic>>);
+          as _i5.Future<_i7.InterceptorState<dynamic>>);
 
   @override
   bool get isCompleted =>
@@ -1936,24 +1935,24 @@ class MockRequestInterceptorHandler extends _i1.Mock
 class MockResponseInterceptorHandler extends _i1.Mock
     implements _i2.ResponseInterceptorHandler {
   @override
-  _i6.Future<_i7.InterceptorState<dynamic>> get future =>
+  _i5.Future<_i7.InterceptorState<dynamic>> get future =>
       (super.noSuchMethod(
             Invocation.getter(#future),
-            returnValue: _i6.Future<_i7.InterceptorState<dynamic>>.value(
+            returnValue: _i5.Future<_i7.InterceptorState<dynamic>>.value(
               _FakeInterceptorState_13<dynamic>(
                 this,
                 Invocation.getter(#future),
               ),
             ),
             returnValueForMissingStub:
-                _i6.Future<_i7.InterceptorState<dynamic>>.value(
+                _i5.Future<_i7.InterceptorState<dynamic>>.value(
                   _FakeInterceptorState_13<dynamic>(
                     this,
                     Invocation.getter(#future),
                   ),
                 ),
           )
-          as _i6.Future<_i7.InterceptorState<dynamic>>);
+          as _i5.Future<_i7.InterceptorState<dynamic>>);
 
   @override
   bool get isCompleted =>
@@ -1992,24 +1991,24 @@ class MockResponseInterceptorHandler extends _i1.Mock
 class MockErrorInterceptorHandler extends _i1.Mock
     implements _i2.ErrorInterceptorHandler {
   @override
-  _i6.Future<_i7.InterceptorState<dynamic>> get future =>
+  _i5.Future<_i7.InterceptorState<dynamic>> get future =>
       (super.noSuchMethod(
             Invocation.getter(#future),
-            returnValue: _i6.Future<_i7.InterceptorState<dynamic>>.value(
+            returnValue: _i5.Future<_i7.InterceptorState<dynamic>>.value(
               _FakeInterceptorState_13<dynamic>(
                 this,
                 Invocation.getter(#future),
               ),
             ),
             returnValueForMissingStub:
-                _i6.Future<_i7.InterceptorState<dynamic>>.value(
+                _i5.Future<_i7.InterceptorState<dynamic>>.value(
                   _FakeInterceptorState_13<dynamic>(
                     this,
                     Invocation.getter(#future),
                   ),
                 ),
           )
-          as _i6.Future<_i7.InterceptorState<dynamic>>);
+          as _i5.Future<_i7.InterceptorState<dynamic>>);
 
   @override
   bool get isCompleted =>
@@ -2045,29 +2044,52 @@ class MockErrorInterceptorHandler extends _i1.Mock
 class MockLocalStorageManager extends _i1.Mock
     implements _i4.LocalStorageManager {
   @override
-  _i6.Future<void> writeToStorage(String? key, String? value) =>
+  _i5.Future<void> writeToStorage(String? key, String? value) =>
       (super.noSuchMethod(
             Invocation.method(#writeToStorage, [key, value]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
 
   @override
-  _i6.Future<String?> readFromStorage(String? key) =>
+  _i5.Future<String?> readFromStorage(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#readFromStorage, [key]),
-            returnValue: _i6.Future<String?>.value(),
-            returnValueForMissingStub: _i6.Future<String?>.value(),
+            returnValue: _i5.Future<String?>.value(),
+            returnValueForMissingStub: _i5.Future<String?>.value(),
           )
-          as _i6.Future<String?>);
+          as _i5.Future<String?>);
 
   @override
-  _i6.Future<void> deleteFromStorage(String? key) =>
+  _i5.Future<void> deleteFromStorage(String? key) =>
       (super.noSuchMethod(
             Invocation.method(#deleteFromStorage, [key]),
-            returnValue: _i6.Future<void>.value(),
-            returnValueForMissingStub: _i6.Future<void>.value(),
+            returnValue: _i5.Future<void>.value(),
+            returnValueForMissingStub: _i5.Future<void>.value(),
           )
-          as _i6.Future<void>);
+          as _i5.Future<void>);
+}
+
+/// A class which mocks [NetworkInfo].
+///
+/// See the documentation for Mockito's code generation for more information.
+class MockNetworkInfo extends _i1.Mock implements _i4.NetworkInfo {
+  @override
+  _i5.Future<bool> get isConnected =>
+      (super.noSuchMethod(
+            Invocation.getter(#isConnected),
+            returnValue: _i5.Future<bool>.value(false),
+            returnValueForMissingStub: _i5.Future<bool>.value(false),
+          )
+          as _i5.Future<bool>);
+
+  @override
+  _i5.Stream<bool> get onStatusChange =>
+      (super.noSuchMethod(
+            Invocation.getter(#onStatusChange),
+            returnValue: _i5.Stream<bool>.empty(),
+            returnValueForMissingStub: _i5.Stream<bool>.empty(),
+          )
+          as _i5.Stream<bool>);
 }

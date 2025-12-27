@@ -1,22 +1,22 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:shared/domain/network_info.dart';
 
 class NetworkRequestRetrier {
   NetworkRequestRetrier({
     required this.dio,
-    required this.internetConnectionChecker,
+    required this.networkInfo,
   });
   final Dio dio;
-  final InternetConnectionChecker internetConnectionChecker;
+  final NetworkInfo networkInfo;
 
   Future<Response<T>> retryRequest<T>(RequestOptions requestOptions) {
-    late StreamSubscription<InternetConnectionStatus> subscription;
+    late StreamSubscription<bool> subscription;
     final completer = Completer<Response<T>>();
 
-    subscription = internetConnectionChecker.onStatusChange.listen((status) {
-      if (status == InternetConnectionStatus.connected) {
+    subscription = networkInfo.onStatusChange.listen((isConnected) {
+      if (isConnected) {
         subscription.cancel();
 
         completer.complete(

@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:logging/logging.dart';
 import 'package:shared/shared.dart';
 import 'package:shared/di.dart';
@@ -12,8 +11,7 @@ class NetworkInterceptor extends Interceptor with InterceptorMixin {
           requestRetrier ??
           NetworkRequestRetrier(
             dio: di<Dio>(instanceName: 'interceptor'),
-            internetConnectionChecker:
-                InternetConnectionChecker.createInstance(),
+            networkInfo: di<NetworkInfo>(),
           );
   final Logger log = Logger('Dio Interceptor');
   Dio dio = di<Dio>(instanceName: 'interceptor');
