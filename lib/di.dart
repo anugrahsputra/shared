@@ -9,7 +9,6 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sentry_dio/sentry_dio.dart';
 import 'package:shared/shared.dart';
-import 'package:shared/data/network_info_impl.dart';
 
 final GetIt di = GetIt.instance;
 
@@ -18,6 +17,14 @@ Future<void> sharedModule() async {
   di
     ..registerLazySingleton(() => InternetConnectionChecker.createInstance())
     ..registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(di()))
+    ..registerFactory<FlutterSecureStorage>(() => const FlutterSecureStorage())
+    ..registerFactory<NetworkClient>(() => NetworkClientImpl(dio: di<Dio>()))
+    ..registerLazySingleton<LocalStorageManager>(
+      () => LocalStorageManagerImpl(storage: di<FlutterSecureStorage>()),
+    )
+    ..registerLazySingleton<StoreKey>(
+      () => StoreKey(localStorageManager: di<LocalStorageManager>()),
+    )
     ..registerFactory<Dio>(
       () => Dio(
         BaseOptions(
