@@ -62,6 +62,14 @@ class DatabaseException implements Exception {
   String toString() => message;
 }
 
+class TooManyRequestException implements Exception {
+  TooManyRequestException({this.message = 'TooManyRequestException'});
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
 class UnknownException implements Exception {
   UnknownException({this.message = 'UnknownException'});
   final String message;

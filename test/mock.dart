@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:mockito/annotations.dart';
 import 'package:shared/shared.dart';
-import 'package:shared/domain/network_info.dart';
 
 export 'mock.mocks.dart';
 

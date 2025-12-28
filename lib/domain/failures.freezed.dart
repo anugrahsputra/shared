@@ -86,7 +86,7 @@ extension FailurePatterns on Failure {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Failure value)?  failure,TResult Function( ServerFailure value)?  serverFailure,TResult Function( UnauthorizedFailure value)?  unauthorizeFailure,TResult Function( CacheFailure value)?  cacheFailure,TResult Function( NetworkFailure value)?  networkFailure,TResult Function( ForbiddenFailure value)?  forbidden,TResult Function( RequestFailure value)?  requestFailure,TResult Function( DatabaseFailure value)?  databaseFailre,TResult Function( AuthFailure value)?  authFailure,TResult Function( CertificateFailure value)?  certificateFailure,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Failure value)?  failure,TResult Function( ServerFailure value)?  serverFailure,TResult Function( UnauthorizedFailure value)?  unauthorizeFailure,TResult Function( CacheFailure value)?  cacheFailure,TResult Function( NetworkFailure value)?  networkFailure,TResult Function( ForbiddenFailure value)?  forbidden,TResult Function( RequestFailure value)?  requestFailure,TResult Function( DatabaseFailure value)?  databaseFailre,TResult Function( AuthFailure value)?  authFailure,TResult Function( CertificateFailure value)?  certificateFailure,TResult Function( TooManyRequestFailure value)?  tooManyRequestFailure,TResult Function( UnexpectedFailure value)?  unexpectedFailure,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Failure() when failure != null:
@@ -99,7 +99,9 @@ return forbidden(_that);case RequestFailure() when requestFailure != null:
 return requestFailure(_that);case DatabaseFailure() when databaseFailre != null:
 return databaseFailre(_that);case AuthFailure() when authFailure != null:
 return authFailure(_that);case CertificateFailure() when certificateFailure != null:
-return certificateFailure(_that);case _:
+return certificateFailure(_that);case TooManyRequestFailure() when tooManyRequestFailure != null:
+return tooManyRequestFailure(_that);case UnexpectedFailure() when unexpectedFailure != null:
+return unexpectedFailure(_that);case _:
   return orElse();
 
 }
@@ -117,7 +119,7 @@ return certificateFailure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Failure value)  failure,required TResult Function( ServerFailure value)  serverFailure,required TResult Function( UnauthorizedFailure value)  unauthorizeFailure,required TResult Function( CacheFailure value)  cacheFailure,required TResult Function( NetworkFailure value)  networkFailure,required TResult Function( ForbiddenFailure value)  forbidden,required TResult Function( RequestFailure value)  requestFailure,required TResult Function( DatabaseFailure value)  databaseFailre,required TResult Function( AuthFailure value)  authFailure,required TResult Function( CertificateFailure value)  certificateFailure,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Failure value)  failure,required TResult Function( ServerFailure value)  serverFailure,required TResult Function( UnauthorizedFailure value)  unauthorizeFailure,required TResult Function( CacheFailure value)  cacheFailure,required TResult Function( NetworkFailure value)  networkFailure,required TResult Function( ForbiddenFailure value)  forbidden,required TResult Function( RequestFailure value)  requestFailure,required TResult Function( DatabaseFailure value)  databaseFailre,required TResult Function( AuthFailure value)  authFailure,required TResult Function( CertificateFailure value)  certificateFailure,required TResult Function( TooManyRequestFailure value)  tooManyRequestFailure,required TResult Function( UnexpectedFailure value)  unexpectedFailure,}){
 final _that = this;
 switch (_that) {
 case _Failure():
@@ -130,7 +132,9 @@ return forbidden(_that);case RequestFailure():
 return requestFailure(_that);case DatabaseFailure():
 return databaseFailre(_that);case AuthFailure():
 return authFailure(_that);case CertificateFailure():
-return certificateFailure(_that);case _:
+return certificateFailure(_that);case TooManyRequestFailure():
+return tooManyRequestFailure(_that);case UnexpectedFailure():
+return unexpectedFailure(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -147,7 +151,7 @@ return certificateFailure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Failure value)?  failure,TResult? Function( ServerFailure value)?  serverFailure,TResult? Function( UnauthorizedFailure value)?  unauthorizeFailure,TResult? Function( CacheFailure value)?  cacheFailure,TResult? Function( NetworkFailure value)?  networkFailure,TResult? Function( ForbiddenFailure value)?  forbidden,TResult? Function( RequestFailure value)?  requestFailure,TResult? Function( DatabaseFailure value)?  databaseFailre,TResult? Function( AuthFailure value)?  authFailure,TResult? Function( CertificateFailure value)?  certificateFailure,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Failure value)?  failure,TResult? Function( ServerFailure value)?  serverFailure,TResult? Function( UnauthorizedFailure value)?  unauthorizeFailure,TResult? Function( CacheFailure value)?  cacheFailure,TResult? Function( NetworkFailure value)?  networkFailure,TResult? Function( ForbiddenFailure value)?  forbidden,TResult? Function( RequestFailure value)?  requestFailure,TResult? Function( DatabaseFailure value)?  databaseFailre,TResult? Function( AuthFailure value)?  authFailure,TResult? Function( CertificateFailure value)?  certificateFailure,TResult? Function( TooManyRequestFailure value)?  tooManyRequestFailure,TResult? Function( UnexpectedFailure value)?  unexpectedFailure,}){
 final _that = this;
 switch (_that) {
 case _Failure() when failure != null:
@@ -160,7 +164,9 @@ return forbidden(_that);case RequestFailure() when requestFailure != null:
 return requestFailure(_that);case DatabaseFailure() when databaseFailre != null:
 return databaseFailre(_that);case AuthFailure() when authFailure != null:
 return authFailure(_that);case CertificateFailure() when certificateFailure != null:
-return certificateFailure(_that);case _:
+return certificateFailure(_that);case TooManyRequestFailure() when tooManyRequestFailure != null:
+return tooManyRequestFailure(_that);case UnexpectedFailure() when unexpectedFailure != null:
+return unexpectedFailure(_that);case _:
   return null;
 
 }
@@ -177,7 +183,7 @@ return certificateFailure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String message)?  failure,TResult Function( String message)?  serverFailure,TResult Function( String message)?  unauthorizeFailure,TResult Function( String message)?  cacheFailure,TResult Function( String message)?  networkFailure,TResult Function( String message)?  forbidden,TResult Function( String message)?  requestFailure,TResult Function( String message)?  databaseFailre,TResult Function( String message)?  authFailure,TResult Function( String message)?  certificateFailure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String message)?  failure,TResult Function( String message)?  serverFailure,TResult Function( String message)?  unauthorizeFailure,TResult Function( String message)?  cacheFailure,TResult Function( String message)?  networkFailure,TResult Function( String message)?  forbidden,TResult Function( String message)?  requestFailure,TResult Function( String message)?  databaseFailre,TResult Function( String message)?  authFailure,TResult Function( String message)?  certificateFailure,TResult Function( String message)?  tooManyRequestFailure,TResult Function( String message)?  unexpectedFailure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Failure() when failure != null:
 return failure(_that.message);case ServerFailure() when serverFailure != null:
@@ -189,7 +195,9 @@ return forbidden(_that.message);case RequestFailure() when requestFailure != nul
 return requestFailure(_that.message);case DatabaseFailure() when databaseFailre != null:
 return databaseFailre(_that.message);case AuthFailure() when authFailure != null:
 return authFailure(_that.message);case CertificateFailure() when certificateFailure != null:
-return certificateFailure(_that.message);case _:
+return certificateFailure(_that.message);case TooManyRequestFailure() when tooManyRequestFailure != null:
+return tooManyRequestFailure(_that.message);case UnexpectedFailure() when unexpectedFailure != null:
+return unexpectedFailure(_that.message);case _:
   return orElse();
 
 }
@@ -207,7 +215,7 @@ return certificateFailure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String message)  failure,required TResult Function( String message)  serverFailure,required TResult Function( String message)  unauthorizeFailure,required TResult Function( String message)  cacheFailure,required TResult Function( String message)  networkFailure,required TResult Function( String message)  forbidden,required TResult Function( String message)  requestFailure,required TResult Function( String message)  databaseFailre,required TResult Function( String message)  authFailure,required TResult Function( String message)  certificateFailure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String message)  failure,required TResult Function( String message)  serverFailure,required TResult Function( String message)  unauthorizeFailure,required TResult Function( String message)  cacheFailure,required TResult Function( String message)  networkFailure,required TResult Function( String message)  forbidden,required TResult Function( String message)  requestFailure,required TResult Function( String message)  databaseFailre,required TResult Function( String message)  authFailure,required TResult Function( String message)  certificateFailure,required TResult Function( String message)  tooManyRequestFailure,required TResult Function( String message)  unexpectedFailure,}) {final _that = this;
 switch (_that) {
 case _Failure():
 return failure(_that.message);case ServerFailure():
@@ -219,7 +227,9 @@ return forbidden(_that.message);case RequestFailure():
 return requestFailure(_that.message);case DatabaseFailure():
 return databaseFailre(_that.message);case AuthFailure():
 return authFailure(_that.message);case CertificateFailure():
-return certificateFailure(_that.message);case _:
+return certificateFailure(_that.message);case TooManyRequestFailure():
+return tooManyRequestFailure(_that.message);case UnexpectedFailure():
+return unexpectedFailure(_that.message);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -236,7 +246,7 @@ return certificateFailure(_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String message)?  failure,TResult? Function( String message)?  serverFailure,TResult? Function( String message)?  unauthorizeFailure,TResult? Function( String message)?  cacheFailure,TResult? Function( String message)?  networkFailure,TResult? Function( String message)?  forbidden,TResult? Function( String message)?  requestFailure,TResult? Function( String message)?  databaseFailre,TResult? Function( String message)?  authFailure,TResult? Function( String message)?  certificateFailure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String message)?  failure,TResult? Function( String message)?  serverFailure,TResult? Function( String message)?  unauthorizeFailure,TResult? Function( String message)?  cacheFailure,TResult? Function( String message)?  networkFailure,TResult? Function( String message)?  forbidden,TResult? Function( String message)?  requestFailure,TResult? Function( String message)?  databaseFailre,TResult? Function( String message)?  authFailure,TResult? Function( String message)?  certificateFailure,TResult? Function( String message)?  tooManyRequestFailure,TResult? Function( String message)?  unexpectedFailure,}) {final _that = this;
 switch (_that) {
 case _Failure() when failure != null:
 return failure(_that.message);case ServerFailure() when serverFailure != null:
@@ -248,7 +258,9 @@ return forbidden(_that.message);case RequestFailure() when requestFailure != nul
 return requestFailure(_that.message);case DatabaseFailure() when databaseFailre != null:
 return databaseFailre(_that.message);case AuthFailure() when authFailure != null:
 return authFailure(_that.message);case CertificateFailure() when certificateFailure != null:
-return certificateFailure(_that.message);case _:
+return certificateFailure(_that.message);case TooManyRequestFailure() when tooManyRequestFailure != null:
+return tooManyRequestFailure(_that.message);case UnexpectedFailure() when unexpectedFailure != null:
+return unexpectedFailure(_that.message);case _:
   return null;
 
 }
@@ -908,6 +920,138 @@ class _$CertificateFailureCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
   return _then(CertificateFailure(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class TooManyRequestFailure implements Failure {
+  const TooManyRequestFailure({required this.message});
+  
+
+@override final  String message;
+
+/// Create a copy of Failure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TooManyRequestFailureCopyWith<TooManyRequestFailure> get copyWith => _$TooManyRequestFailureCopyWithImpl<TooManyRequestFailure>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TooManyRequestFailure&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'Failure.tooManyRequestFailure(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TooManyRequestFailureCopyWith<$Res> implements $FailureCopyWith<$Res> {
+  factory $TooManyRequestFailureCopyWith(TooManyRequestFailure value, $Res Function(TooManyRequestFailure) _then) = _$TooManyRequestFailureCopyWithImpl;
+@override @useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class _$TooManyRequestFailureCopyWithImpl<$Res>
+    implements $TooManyRequestFailureCopyWith<$Res> {
+  _$TooManyRequestFailureCopyWithImpl(this._self, this._then);
+
+  final TooManyRequestFailure _self;
+  final $Res Function(TooManyRequestFailure) _then;
+
+/// Create a copy of Failure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(TooManyRequestFailure(
+message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class UnexpectedFailure implements Failure {
+  const UnexpectedFailure({required this.message});
+  
+
+@override final  String message;
+
+/// Create a copy of Failure
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$UnexpectedFailureCopyWith<UnexpectedFailure> get copyWith => _$UnexpectedFailureCopyWithImpl<UnexpectedFailure>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UnexpectedFailure&&(identical(other.message, message) || other.message == message));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,message);
+
+@override
+String toString() {
+  return 'Failure.unexpectedFailure(message: $message)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $UnexpectedFailureCopyWith<$Res> implements $FailureCopyWith<$Res> {
+  factory $UnexpectedFailureCopyWith(UnexpectedFailure value, $Res Function(UnexpectedFailure) _then) = _$UnexpectedFailureCopyWithImpl;
+@override @useResult
+$Res call({
+ String message
+});
+
+
+
+
+}
+/// @nodoc
+class _$UnexpectedFailureCopyWithImpl<$Res>
+    implements $UnexpectedFailureCopyWith<$Res> {
+  _$UnexpectedFailureCopyWithImpl(this._self, this._then);
+
+  final UnexpectedFailure _self;
+  final $Res Function(UnexpectedFailure) _then;
+
+/// Create a copy of Failure
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+  return _then(UnexpectedFailure(
 message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));

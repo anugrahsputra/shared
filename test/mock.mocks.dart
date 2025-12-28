@@ -377,32 +377,11 @@ class MockNetworkInterceptor extends _i1.Mock
           as _i4.NetworkRequestRetrier);
 
   @override
-  set dio(_i2.Dio? value) => super.noSuchMethod(
-    Invocation.setter(#dio, value),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  set localStoreManager(_i4.LocalStorageManager? value) => super.noSuchMethod(
-    Invocation.setter(#localStoreManager, value),
-    returnValueForMissingStub: null,
-  );
-
-  @override
   void onRequest(
     _i2.RequestOptions? options,
     _i2.RequestInterceptorHandler? handler,
   ) => super.noSuchMethod(
     Invocation.method(#onRequest, [options, handler]),
-    returnValueForMissingStub: null,
-  );
-
-  @override
-  void onResponse(
-    _i2.Response<dynamic>? response,
-    _i2.ResponseInterceptorHandler? handler,
-  ) => super.noSuchMethod(
-    Invocation.method(#onResponse, [response, handler]),
     returnValueForMissingStub: null,
   );
 
@@ -417,6 +396,15 @@ class MockNetworkInterceptor extends _i1.Mock
             returnValueForMissingStub: _i5.Future<void>.value(),
           )
           as _i5.Future<void>);
+
+  @override
+  void onResponse(
+    _i2.Response<dynamic>? response,
+    _i2.ResponseInterceptorHandler? handler,
+  ) => super.noSuchMethod(
+    Invocation.method(#onResponse, [response, handler]),
+    returnValueForMissingStub: null,
+  );
 
   @override
   bool isBadRequest(_i2.DioException? err) =>
@@ -449,6 +437,15 @@ class MockNetworkInterceptor extends _i1.Mock
   bool isNotFound(_i2.DioException? err) =>
       (super.noSuchMethod(
             Invocation.method(#isNotFound, [err]),
+            returnValue: false,
+            returnValueForMissingStub: false,
+          )
+          as bool);
+
+  @override
+  bool isTooManyRequest(_i2.DioException? err) =>
+      (super.noSuchMethod(
+            Invocation.method(#isTooManyRequest, [err]),
             returnValue: false,
             returnValueForMissingStub: false,
           )

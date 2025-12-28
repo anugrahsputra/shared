@@ -29,4 +29,10 @@ abstract class Failure with _$Failure {
 
   const factory Failure.certificateFailure({required String message}) =
       CertificateFailure;
+
+  const factory Failure.tooManyRequestFailure({required String message}) =
+      TooManyRequestFailure;
+
+  const factory Failure.unexpectedFailure({required String message}) =
+      UnexpectedFailure;
 }

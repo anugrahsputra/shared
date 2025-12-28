@@ -9,7 +9,6 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sentry_dio/sentry_dio.dart';
 import 'package:shared/shared.dart';
-import 'package:shared/domain/network_info.dart';
 import 'package:shared/data/network_info_impl.dart';
 
 final GetIt di = GetIt.instance;
@@ -40,10 +39,10 @@ Future<void> sharedModule() async {
             )
             ..addSentry(captureFailedRequests: true)
             ..interceptors.addAll([
+              LoggingInterceptor(),
+              AuthInterceptor(),
               NetworkInterceptor(),
-              CertificatePinningInterceptor(
-                // allowedSHAFingerprints: ShaFingerprints.allowedSHAFingerprints,
-              ),
+              CertificatePinningInterceptor(),
               DioCacheInterceptor(
                 options: CacheOptions(
                   store: HiveCacheStore(dir.path),

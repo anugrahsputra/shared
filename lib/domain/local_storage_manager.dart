@@ -42,7 +42,7 @@ class LocalStorageManagerImpl extends LocalStorageManager {
   }
 
   AndroidOptions _getAndroidOptions() =>
-      const AndroidOptions(encryptedSharedPreferences: true);
+      const AndroidOptions();
 
   IOSOptions _getIOSOptions() => const IOSOptions(
     accountName: _accountName,
